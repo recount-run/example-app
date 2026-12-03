@@ -1,0 +1,41 @@
+{
+  "name": "recount-example-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3021",
+    "build": "next build",
+    "start": "next start -p 3021",
+    "lint": "eslint",
+    "generate": "node --experimental-strip-types scripts/generate-acme.ts",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.15",
+    "@recount/sdk": "^0.1.0",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.4.5",
+    "postgres": "^4.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "type": "module",
+  "description": "Ledgerly: a sample invoice-chasing app connected to Recount with @recount/sdk.",
+  "license": "MIT",
+  "author": "Recount LLC <hello@recount.run>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/recount-run/example-app.git"
+  }
+}

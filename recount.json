@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "product": "Ledgerly",
+  "pitch": "Chases late invoices for you, and warns you about the risky ones on day one.",
+  "entities": {
+    "customer": {
+      "label": "Customers",
+      "fields": {
+        "name": { "type": "string", "label": "Company name", "personal": true },
+        "email": { "type": "email", "label": "Billing email", "personal": true }
+      }
+    },
+    "invoice": {
+      "label": "Invoices",
+      "fields": {
+        "customer_id": { "type": "string", "label": "Customer" },
+        "number": { "type": "string", "label": "Invoice number" },
+        "amount": { "type": "money", "label": "Amount" },
+        "issued_at": { "type": "date", "label": "Issued" },
+        "due_at": { "type": "date", "label": "Due", "planned": true },
+        "paid_at": { "type": "date", "label": "Paid", "optional": true }
+      }
+    }
+  },
+  "events": [
+    { "type": "customer.created", "entity": "customer", "description": "A customer was added" },
+    { "type": "invoice.created", "entity": "invoice", "description": "An invoice was sent" },
+    { "type": "invoice.paid", "entity": "invoice", "description": "The customer paid the invoice" },
+    { "type": "reminder.logged", "entity": "invoice", "description": "Someone on the team chased the invoice by hand (email or call)" }
+  ],
+  "outputs": [
+    { "type": "reminder.sent", "entity": "invoice", "description": "Ledgerly sent the customer a payment reminder" },
+    { "type": "invoice.flagged_at_risk", "entity": "invoice", "description": "Ledgerly flagged the invoice as at risk of being paid late" }
+  ],
+  "tick": "1d",
+  "rules": [
+    {
+      "id": "never_chased",
+      "kind": "missed",
+      "label": "Overdue invoices nobody chased",
+      "entity": "invoice",
+      "output": "reminder.sent",
+      "actual": "reminder.logged",
+      "money": "amount"
+    },
+    {
+      "id": "chased_first",
+      "kind": "lead_time",
+      "label": "Chased before your team got to it",
+      "entity": "invoice",
+      "output": "reminder.sent",
+      "actual": "reminder.logged",
+      "money": "amount"
+    },
+    {
+      "id": "flag_lead",
+      "kind": "lead_time",
+      "label": "Flagged as at risk before it was paid",
+      "entity": "invoice",
+      "output": "invoice.flagged_at_risk",
+      "actual": "invoice.paid",
+      "money": "amount"
+    },
+    {
+      "id": "reminders_written",
+      "kind": "automated",
+      "label": "Reminders written and sent for you",
+      "output": "reminder.sent"
+    }
+  ],
+  "estimates": [
+    {
+      "id": "hours_saved",
+      "label": "Time saved writing reminders",
+      "from": "reminders_written",
+      "metric": "count",
+      "op": "times",
+      "result": "hours",
+      "assumption": { "name": "Minutes your team spends per reminder", "unit": "min", "default": 6, "min": 1, "max": 30 }
+    },
+    {
+      "id": "cash_sooner",
+      "label": "Days sooner flagged invoices get paid",
+      "from": "flag_lead",
+      "metric": "avgLeadDays",
+      "op": "percent",
+      "result": "days",
+      "assumption": { "name": "Share of the warning time that turns into earlier payment", "unit": "%", "default": 20, "min": 0, "max": 100 }
+    }
+  ]
+}

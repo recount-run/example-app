@@ -1,0 +1,52 @@
+{
+  "seed": 20261130,
+  "exportDay": "2026-11-30T00:00:00.000Z",
+  "rows": {
+    "customers": 40,
+    "invoices": 836,
+    "invoiceRowsWithDuplicates": 842,
+    "activity": 98
+  },
+  "events": {
+    "total": 1781,
+    "ticks": 214,
+    "byType": {
+      "customer.created": 40,
+      "invoice.created": 836,
+      "invoice.paid": 648,
+      "reminder.logged": 43
+    }
+  },
+  "outputs": {
+    "total": 1259,
+    "byType": {
+      "reminder.sent": 827,
+      "invoice.flagged_at_risk": 432
+    }
+  },
+  "rules": {
+    "flag_lead": {
+      "count": 272,
+      "totalLeadDays": 8387,
+      "avgLeadDays": 30.83,
+      "money": 1832414.77,
+      "notAhead": 36,
+      "open": 124
+    },
+    "chased_first": {
+      "count": 35,
+      "totalLeadDays": 966.82,
+      "avgLeadDays": 27.62,
+      "money": 156950.08,
+      "notAhead": 0,
+      "open": 299
+    },
+    "never_chased": {
+      "count": 299,
+      "money": 1339355.8
+    },
+    "reminders_written": {
+      "count": 827
+    }
+  }
+}
